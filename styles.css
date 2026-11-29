@@ -875,3 +875,4 @@ h2 .accent, h2 .accent-light { color: inherit; }
 .hero-jump span { color: var(--muted); opacity: .6; }
 .insights-invite { margin: 24px 0 0; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .insights-invite .card-link { margin-top: 0; }
+.insight-card + .insight-card { margin-top: 24px; }
