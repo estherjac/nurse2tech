@@ -22,6 +22,16 @@
       "description": "Lead clinical AI initiatives and use generative AI tools to improve workflows and team productivity. Looking for a medical or life sciences background, management experience, strong communication skills, and practical experience with generative AI tools. Full-time, senior level."
     },
     {
+      "title": "Clinical Sales Specialist – da Vinci® Robotic Surgical System",
+      "company": "Dover Medical & Scientific Equipment",
+      "location": "Northern Israel",
+      "work_setting": "",
+      "category": "sales",
+      "url": "mailto:HR10@DOVERMED.CO.IL",
+      "posted": "2026-11-22",
+      "description": "Drive adoption of innovative surgical technology in hospitals across Israel, lead and support sales processes, and collaborate closely with surgeons and medical staff in the operating room. A proven track record in medical device sales and a relevant academic degree are mandatory, plus excellent verbal and written communication skills in Hebrew and English. Field-based role in the North, with regular on-site presence in hospitals and operating rooms."
+    },
+    {
       "title": "Clinical Specialist – Implementation & Operational Excellence (da Vinci Surgical Robotic System)",
       "company": "Dover Medical & Scientific Equipment",
       "location": "South District, Israel",
@@ -29,7 +39,9 @@
       "category": "implementation",
       "url": "https://www.linkedin.com/jobs/view/4488688996/",
       "posted": "2026-11-11",
-      "description": "Implement robotic surgery technology in hospitals, train surgical teams, and support the adoption of advanced operating-room systems. Looking for candidates with experience training users on technological systems, strong communication skills and fluent English. A driver's license and willingness to travel are required."
+      "description": "Implement robotic surgery technology in hospitals, train surgical teams, and support the adoption of advanced operating-room systems. Looking for candidates with experience training users on technological systems, strong communication skills and fluent English. A driver's license and willingness to travel are required.",
+      "closed": true,
+      "closed_date": "2026-11-23"
     },
     {
       "title": "Clinical AI Annotator (Part-time)",
@@ -40,7 +52,9 @@
       "url": "https://www.linkedin.com/jobs/view/4468642292/",
       "posted": "2026-11-08",
       "description": "Review and annotate ultrasound images, validate clinical data, and support the development of AI-powered medical imaging technology. Looking for a clinical background in ultrasound or medical imaging, strong attention to detail and good English; experience in ultrasound interpretation or data annotation is an advantage. Part-time.",
-      "part_time": true
+      "part_time": true,
+      "closed": true,
+      "closed_date": "2026-11-23"
     },
     {
       "title": "Junior Clinical & Technical Support Specialist",
@@ -98,7 +112,9 @@
       "url": "https://www.linkedin.com/jobs/view/4473748893/",
       "posted": "2026-10-15",
       "description": "Review and label medical images, identify anatomical structures and support medical technology development. Looking for attention to detail and strong English and computer skills; a background in life sciences or medical imaging is an advantage. Full-time, entry-level.",
-      "entry_level": true
+      "entry_level": true,
+      "closed": true,
+      "closed_date": "2026-11-23"
     },
     {
       "title": "Clinical Specialist",
@@ -175,7 +191,9 @@
       "category": "implementation",
       "url": "https://www.linkedin.com/jobs/view/4459817410/",
       "posted": "2026-09-24",
-      "description": "Combine your OR background with training, implementation and supporting hospitals as they adopt new surgical technology. Requires a nursing degree and 2+ years of OR/surgical experience."
+      "description": "Combine your OR background with training, implementation and supporting hospitals as they adopt new surgical technology. Requires a nursing degree and 2+ years of OR/surgical experience.",
+      "closed": true,
+      "closed_date": "2026-11-23"
     },
     {
       "title": "Patient Coordinator (Medical Navigator)",

@@ -24,6 +24,9 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
   let jobs = [];
   let cat = "all";
   let where = "all";
+  let entryOnly = false;
+  let showAllClosed = false;
+  const CLOSED_PREVIEW = 3;
   const WHERE = {
     remote: (j) => /remote/i.test((j.work_setting || "") + " " + (j.location || "")),
     hybrid: (j) => /hybrid/i.test(j.work_setting || ""),
@@ -36,14 +39,18 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
   function daysAgo(dateStr) {
     const d = Math.floor((Date.now() - new Date(dateStr + "T00:00:00")) / 86400000);
     if (isNaN(d)) return "";
-    return d <= 0 ? "Today" : d === 1 ? "1 day ago" : d < 30 ? `${d} days ago` : new Date(dateStr).toLocaleDateString();
+    if (d <= 0) return "Today";
+    if (d === 1) return "1 day ago";
+    if (d < 14) return `${d} days ago`;
+    if (d < 60) return `${Math.round(d / 7)} weeks ago`;
+    return new Date(dateStr + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
   }
 
   const card = (j, closed) => `
       <article class="job${closed ? " job-closed" : ""}">
         <div class="job-main">
           <div class="res-tags">
-            ${closed ? `<span class="tag tag-closed">No longer accepting applicants</span>` : isNew(j.posted) ? `<span class="tag tag-new">New</span>` : ""}
+            ${!closed && isNew(j.posted) ? `<span class="tag tag-new">New</span>` : ""}
             <span class="tag">${esc(CATEGORY_LABELS[j.category] || j.category)}</span>
             ${j.work_setting ? `<span class="tag tag-paid">${esc(j.work_setting)}</span>` : ""}
             ${j.part_time ? `<span class="tag tag-parttime">Part-time</span>` : ""}
@@ -51,7 +58,7 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
           </div>
           <h3>${esc(j.title)}</h3>
           <p class="job-co">${esc(j.company)} · <svg><use href="#i-pin"/></svg> ${esc(j.location)}</p>
-          ${j.description ? `<p class="job-desc">${esc(j.description)}</p>` : ""}
+          ${j.description ? `<p class="job-desc">${esc(j.description)}</p><button type="button" class="job-more" aria-expanded="false">More</button>` : ""}
         </div>
         <div class="job-side">
           <span class="job-date">${closed ? (j.closed_date ? "Closed " + esc(new Date(j.closed_date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })) : "Closed") : esc(daysAgo(j.posted))}</span>
@@ -60,21 +67,61 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
       </article>`;
 
   function renderJobs() {
-    const inCat = jobs.filter((j) => (cat === "all" || j.category === cat) && (where === "all" || WHERE[where](j)));
+    const inCat = jobs.filter((j) => (cat === "all" || j.category === cat) && (where === "all" || WHERE[where](j)) && (!entryOnly || j.entry_level));
     const open = inCat.filter((j) => !j.closed);
     // Most recently closed first; a job with no known close date sorts by when it was posted
     const closedOn = (j) => String(j.closed_date || j.posted);
     const closed = inCat.filter((j) => j.closed).sort((a, b) => closedOn(b).localeCompare(closedOn(a)));
     list.innerHTML = open.map((j) => card(j, false)).join("");
     const closedWrap = document.getElementById("closed-wrap");
-    document.getElementById("closed-list").innerHTML = closed.map((j) => card(j, true)).join("");
+    const shown = showAllClosed ? closed : closed.slice(0, CLOSED_PREVIEW);
+    document.getElementById("closed-list").innerHTML = shown.map((j) => card(j, true)).join("");
     closedWrap.hidden = closed.length === 0;
+    const more = document.getElementById("closed-more");
+    more.hidden = showAllClosed || closed.length <= CLOSED_PREVIEW;
+    more.textContent = `Show all ${closed.length} closed roles`;
+    const count = document.getElementById("job-count");
+    count.textContent = open.length === 1 ? "1 open role" : `${open.length} open roles`;
+    count.hidden = !jobs.length;
+    document.getElementById("job-alert").hidden = open.length === 0;
+    requestAnimationFrame(markLongDescriptions);
     empty.hidden = open.length > 0;
     if (!open.length) {
       empty.querySelector("h3").textContent = jobs.length ? "No open roles in this category right now" : "New featured roles are on the way";
     }
   }
 
+
+  // "More" only on descriptions that are longer than two lines
+  function markLongDescriptions() {
+    document.querySelectorAll(".job-desc").forEach((p) => {
+      const btn = p.nextElementSibling;
+      if (!btn || !btn.classList.contains("job-more")) return;
+      btn.hidden = p.scrollHeight <= p.clientHeight + 2 && !p.classList.contains("open");
+    });
+  }
+  window.addEventListener("resize", markLongDescriptions);
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".job-more");
+    if (!btn) return;
+    const open = btn.previousElementSibling.classList.toggle("open");
+    btn.textContent = open ? "Less" : "More";
+    btn.setAttribute("aria-expanded", open);
+  });
+
+  document.getElementById("closed-more").addEventListener("click", () => {
+    showAllClosed = true;
+    renderJobs();
+  });
+
+  const entryToggle = document.getElementById("entry-toggle");
+  entryToggle.addEventListener("click", () => {
+    entryOnly = !entryOnly;
+    entryToggle.classList.toggle("active", entryOnly);
+    entryToggle.setAttribute("aria-pressed", entryOnly);
+    renderJobs();
+  });
 
   whereSelect.addEventListener("change", () => {
     where = whereSelect.value;
@@ -98,6 +145,7 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
         if (f !== "all" && !jobs.some((x) => x.category === f)) c.hidden = true;
       });
       document.getElementById("where-filters").hidden = jobs.length === 0;
+      entryToggle.hidden = !jobs.some((x) => x.entry_level && !x.closed);
       const want = new URLSearchParams(location.search).get("cat");
       const chip = want && [...chips].find((c) => c.dataset.jfilter === want && !c.hidden);
       if (chip) {

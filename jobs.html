@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261124171000">
+  <link rel="stylesheet" href="styles.css?v=20261129120000">
 </head>
 <body>
 
@@ -102,6 +102,8 @@
             <button class="jtab" data-jfilter="sales">Clinical sales</button>
             <button class="jtab" data-jfilter="data">Data</button>
           </div>
+          <div class="jside">
+          <button type="button" class="jentry" id="entry-toggle" aria-pressed="false" hidden>Entry-level</button>
           <label class="jwhere" id="where-filters"><span>Work setting</span>
             <select id="where-select" aria-label="Where">
               <option value="all">All</option>
@@ -110,7 +112,9 @@
               <option value="onsite">On-site</option>
             </select>
           </label>
+          </div>
         </div>
+        <p class="job-count" id="job-count" hidden></p>
         <div class="job-list" id="job-list"></div>
         <div class="job-empty" id="job-empty" hidden>
           <svg><use href="#i-brief"/></svg>
@@ -118,9 +122,18 @@
           <p>New roles are shared on our LinkedIn first. <a href="https://www.linkedin.com/company/nurse2tech/" target="_blank" rel="noopener">Follow Nurse2Tech</a> or <a href="contact.html">join the community</a>.</p>
         </div>
 
+        <div class="job-alert" id="job-alert" hidden>
+          <p><b>Want new roles first?</b> We share every new role on LinkedIn and in our WhatsApp community.</p>
+          <div class="job-alert-btns">
+            <a class="btn btn-sm" href="https://www.linkedin.com/company/nurse2tech/" target="_blank" rel="noopener">Follow on LinkedIn</a>
+            <a class="btn btn-sm btn-ghost" data-whatsapp data-whatsapp-block hidden href="#" target="_blank" rel="noopener">Join WhatsApp</a>
+          </div>
+        </div>
+
         <div id="closed-wrap" hidden>
           <h2 class="past-title">No longer accepting applicants</h2>
           <div class="job-list" id="closed-list"></div>
+          <button type="button" class="btn btn-ghost btn-sm closed-more" id="closed-more" hidden>Show all closed roles</button>
         </div>
       </div>
     </section>
@@ -238,8 +251,8 @@
     </div>
   </footer>
 
-  <script src="script.js?v=202611012000"></script>
-  <script src="jobs.js?v=20261109174910"></script>
+  <script src="script.js?v=202611241700"></script>
+  <script src="jobs.js?v=20261129120000"></script>
   <script data-goatcounter="https://nurse2tech.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
