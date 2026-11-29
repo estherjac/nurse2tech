@@ -131,12 +131,10 @@ if (latestJobs) {
       setStat(document.getElementById("stat-roles"), (d.jobs || []).length);
       const jobs = (d.jobs || []).filter((j) => !j.closed).sort((a, b) => String(b.posted).localeCompare(String(a.posted))).slice(0, 3);
       if (!jobs.length) { document.getElementById("latest").hidden = true; return; }
-      const companies = [...new Set((d.jobs || []).map((j) => j.company))];
+      const cats = [...new Set((d.jobs || []).map((j) => j.category))].filter((c) => LABELS[c]);
       const strip = document.getElementById("latest-companies");
-      if (strip && companies.length) {
-        const items = companies.map((c) => `<b>${esc(c)}</b><i></i>`).join("");
-        // the list is repeated so the scrolling line loops without a gap
-        strip.innerHTML = `<span>Roles we've shared from</span><div class="lc-view"><div class="lc-track">${items}<span class="lc-copy" aria-hidden="true">${items}</span></div></div>`;
+      if (strip && cats.length) {
+        strip.innerHTML = `<span>Types of roles we share</span><div class="lc-types">${cats.map((c) => `<a class="tag" href="jobs.html?cat=${encodeURIComponent(c)}">${esc(LABELS[c])}</a>`).join("")}</div>`;
         strip.hidden = false;
       }
       latestJobs.innerHTML = jobs.map((j) => `
