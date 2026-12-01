@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261129130000">
+  <link rel="stylesheet" href="styles.css?v=20261201120000">
 </head>
 <body>
 
@@ -117,10 +117,10 @@
           <p>Sign up below and we'll email you when the next one is announced.</p>
         </div>
 
-        <div id="past-wrap" hidden>
-          <h2 class="past-title">Past events</h2>
+        <details class="past-drop" id="past-wrap" hidden>
+          <summary><h2 class="past-title">Past events <span class="past-count" id="past-count"></span></h2><svg class="ico-sm past-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
           <div class="event-list event-past" id="past"></div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -244,6 +244,7 @@
           document.getElementById("upcoming-empty").hidden = upcoming.length > 0;
           document.getElementById("past").innerHTML = past.map((e) => card(e, true)).join("");
           document.getElementById("past-wrap").hidden = past.length === 0;
+          document.getElementById("past-count").textContent = `(${past.length})`;
         });
     }
   </script>

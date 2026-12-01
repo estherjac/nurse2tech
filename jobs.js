@@ -25,8 +25,6 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
   let cat = "all";
   let where = "all";
   let entryOnly = false;
-  let showAllClosed = false;
-  const CLOSED_PREVIEW = 3;
   const WHERE = {
     remote: (j) => /remote/i.test((j.work_setting || "") + " " + (j.location || "")),
     hybrid: (j) => /hybrid/i.test(j.work_setting || ""),
@@ -74,12 +72,9 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
     const closed = inCat.filter((j) => j.closed).sort((a, b) => closedOn(b).localeCompare(closedOn(a)));
     list.innerHTML = open.map((j) => card(j, false)).join("");
     const closedWrap = document.getElementById("closed-wrap");
-    const shown = showAllClosed ? closed : closed.slice(0, CLOSED_PREVIEW);
-    document.getElementById("closed-list").innerHTML = shown.map((j) => card(j, true)).join("");
+    document.getElementById("closed-list").innerHTML = closed.map((j) => card(j, true)).join("");
     closedWrap.hidden = closed.length === 0;
-    const more = document.getElementById("closed-more");
-    more.hidden = showAllClosed || closed.length <= CLOSED_PREVIEW;
-    more.textContent = `Show all ${closed.length} closed roles`;
+    document.getElementById("closed-count").textContent = `(${closed.length})`;
     const count = document.getElementById("job-count");
     count.textContent = open.length === 1 ? "1 open role" : `${open.length} open roles`;
     count.hidden = !jobs.length;
@@ -110,10 +105,8 @@ const JOB_POST_ENDPOINT = "https://formsubmit.co/ajax/connect@nurse2tech.com";
     btn.setAttribute("aria-expanded", open);
   });
 
-  document.getElementById("closed-more").addEventListener("click", () => {
-    showAllClosed = true;
-    renderJobs();
-  });
+  // closed roles start collapsed, so measure their descriptions once they're opened
+  document.getElementById("closed-wrap").addEventListener("toggle", markLongDescriptions);
 
   const entryToggle = document.getElementById("entry-toggle");
   entryToggle.addEventListener("click", () => {

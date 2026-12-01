@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261129130000">
+  <link rel="stylesheet" href="styles.css?v=20261201120000">
 </head>
 <body>
 
@@ -130,11 +130,10 @@
           </div>
         </div>
 
-        <div id="closed-wrap" hidden>
-          <h2 class="past-title">No longer accepting applicants</h2>
+        <details class="past-drop" id="closed-wrap" hidden>
+          <summary><h2 class="past-title">No longer accepting applicants <span class="past-count" id="closed-count"></span></h2><svg class="ico-sm past-chev" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
           <div class="job-list" id="closed-list"></div>
-          <button type="button" class="btn btn-ghost btn-sm closed-more" id="closed-more" hidden>Show all closed roles</button>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -252,7 +251,7 @@
   </footer>
 
   <script src="script.js?v=202611241700"></script>
-  <script src="jobs.js?v=20261129120000"></script>
+  <script src="jobs.js?v=20261201120000"></script>
   <script data-goatcounter="https://nurse2tech.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
